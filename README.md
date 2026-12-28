@@ -3,7 +3,7 @@
 Code, results and a reading list for the survey
 
 > **Geometry of Latent Representations: A Survey of Reconstruction, Metrics, and Cross-Model Alignment**
-> Manuscript in preparation for IEEE TPAMI. Authors and citation details will be added.
+> Manuscript in preparation for IEEE submission.
 
 ## Motivation
 
