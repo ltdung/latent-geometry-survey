@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From input changes to a metric tensor</title>
+<style>
+:root{color-scheme:light;--ink:#14243a;--muted:#465872;--line:#ccd6e2;--blue:#075fa8;--orange:#ae4511;--paper:#fff;--bg:#edf2f7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1220px;margin:auto;padding:36px 24px 48px}h1{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;letter-spacing:-.035em;margin:8px 0 16px}h2{font-size:1.18rem;line-height:1.3;margin:0 0 10px}p{margin:10px 0}.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:750;color:var(--muted)}.intro{max-width:850px}.subtle{color:var(--muted);font-size:.92rem}.formula{font-family:Georgia,serif;font-size:1.2rem}.controls,.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px}.controls{display:grid;grid-template-columns:1.3fr 1fr 1.4fr;gap:18px;margin:24px 0}.control label{display:block;font-size:.86rem;font-weight:700;margin-bottom:7px}select,input[type=range]{width:100%;accent-color:var(--blue)}select{font:inherit;border:1px solid #8b9caf;border-radius:8px;padding:10px;background:#fff;color:var(--ink)}input[type=range]{min-height:30px}.sign{grid-column:1/-1;display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:14px}.sign input{width:20px;height:20px;accent-color:var(--orange)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.wide{grid-column:1/-1}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.legend{display:flex;gap:22px;flex-wrap:wrap;margin:10px 0;font-size:.9rem}.key{display:inline-flex;align-items:center;gap:7px}.line{display:inline-block;width:28px;border-top:3px solid var(--blue)}.line.est{border-top-color:var(--orange);border-top-style:dashed}svg{width:100%;height:auto;display:block}svg text{font-family:system-ui,sans-serif;fill:var(--ink)}.matrix{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;font-size:.88rem;margin-top:8px}.matrix th,.matrix td{text-align:right;padding:6px 9px;border-bottom:1px solid #e3e9f0}.matrix th:first-child{text-align:left}.matrix td{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.matrix caption{text-align:left;font-weight:750;margin:5px 0}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.stat{padding:12px;border-radius:10px;background:#f1f5f9}.stat b{display:block;font-size:1.35rem;font-variant-numeric:tabular-nums}.blue{color:var(--blue)}.orange{color:var(--orange)}.note{border-left:3px solid #8094aa;padding:0 0 0 14px;margin-top:16px}.error{border:2px solid #a22;color:#751b1b;background:#fff;padding:20px;border-radius:12px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}:focus-visible{outline:3px solid #165eab;outline-offset:3px}footer{padding-top:22px}.context{overflow-wrap:anywhere}button{font:inherit;background:#fff;border:1px solid #8b9caf;border-radius:7px;padding:5px 9px;color:var(--ink);cursor:pointer}.quick{display:flex;gap:6px;flex-wrap:wrap}.compact{font-size:.83rem}
+@media(max-width:800px){.controls,.grid{grid-template-columns:1fr}.wide,.sign{grid-column:auto}.two{grid-template-columns:1fr}main{padding:24px 14px}.card,.controls{padding:16px}}
+</style>
+</head>
+<body>
+<main>
+<header class="intro">
+<div class="eyebrow">An interactive ETTh1 experiment</div>
+<h1>From input changes to a metric tensor</h1>
+<p>Change a 96-hour transformer oil temperature (OT) history in two ways. The columns of the Jacobian <strong>J</strong> give the responses to a uniform offset and a rising trend. Their dot products form <strong>G = JᵀJ</strong>.</p>
+<p class="subtle">We measure the last value, mean and hourly slope in training standard deviations. The blue reference comes directly from the signal. The orange estimate comes from a frozen model or an aligned pair of models.</p>
+<p class="note">Try <strong>Exact reference</strong> and reverse the signs. The orange ellipse will still cover the blue one, even as the sensor readings change in the opposite direction.</p>
+<p class="context subtle" id="context"></p>
+</header>
+<div id="error" class="error" hidden></div>
+<div id="app">
+<section class="controls" aria-label="Experiment controls">
+<div class="control"><label for="method">Estimated response</label><select id="method"></select></div>
+<div class="control"><label for="window">History start row</label><select id="window"></select></div>
+<div class="control"><label for="direction">Input direction <output id="degrees" for="direction">0°</output></label><input id="direction" type="range" min="0" max="360" value="0" step="1"><div class="quick"><button type="button" data-angle="0">Offset</button><button type="button" data-angle="90">Ramp</button><button type="button" data-angle="45">Both</button></div></div>
+<label class="sign"><input id="reverse" type="checkbox"><span>Reverse every estimated output response with −J</span></label>
+</section>
+<div class="grid">
+<section class="card">
+<h2>1 · Choose an input change</h2>
+<p class="formula">δxₜ = ε [dᵤ + dᵥ(t − 47.5)/47.5]</p>
+<p class="subtle">t runs from 0 to 95. The offset u shifts the whole history. The centered ramp v rises from −v to +v in raw OT units.</p>
+<svg id="directionSvg" viewBox="0 0 480 240" role="img" aria-labelledby="directionTitle directionDesc"><title id="directionTitle">Direction in the offset and ramp coordinate plane</title><desc id="directionDesc"></desc></svg>
+<p id="directionText" class="compact"></p>
+</section>
+<section class="card">
+<h2>2 · Read the output response</h2>
+<p class="formula">Δy ≈ ε Jd</p>
+<div class="legend"><span class="key"><i class="line"></i>Reference</span><span class="key"><i class="line est"></i>Estimate</span></div>
+<svg id="responsesSvg" viewBox="0 0 480 240" role="img" aria-labelledby="responsesTitle responsesDesc"><title id="responsesTitle">Signed standardized output changes for the selected input direction</title><desc id="responsesDesc"></desc></svg>
+<p class="subtle">Values show Jd per unit amplitude. A negative value means that output decreases for a small positive ε. Reversing J reverses all these responses.</p>
+</section>
+<section class="card wide">
+<h2>3 · Form the Gram matrix</h2>
+<p class="formula">J = [jᵤ jᵥ] &nbsp; G = [[jᵤ·jᵤ, jᵤ·jᵥ], [jᵤ·jᵥ, jᵥ·jᵥ]]</p>
+<div class="two"><div id="referenceMatrices"></div><div id="estimateMatrices"></div></div>
+<p id="angles" class="subtle"></p>
+<p class="subtle">The off-diagonal entry is the dot product of the offset and ramp responses. Its sign distinguishes acute and obtuse angles. A zero response vector has no defined angle.</p>
+</section>
+<section class="card">
+<h2>4 · Measure the local length</h2>
+<p class="formula">ds ≈ |ε| √(dᵀGd) = |ε| ‖Jd‖</p>
+<div class="stats"><div class="stat"><span class="blue">Reference length</span><b id="referenceLength"></b></div><div class="stat"><span class="orange">Estimated length</span><b id="estimateLength"></b></div></div>
+<p id="lengthComparison"></p><p id="responseComparison"></p>
+<p class="note subtle">A global sign reversal changes output responses while preserving every local length and the angle between the two columns. Matching G alone therefore leaves output signs unresolved.</p>
+<p id="rankInfo" class="subtle"></p>
+</section>
+<section class="card">
+<h2>5 · Turn a coordinate circle into an ellipse</h2>
+<div class="legend"><span class="key"><i class="line"></i>Reference G½d</span><span class="key"><i class="line est"></i>Estimated G½d</span></div>
+<svg id="ellipseSvg" viewBox="0 0 480 310" role="img" aria-labelledby="ellipseTitle ellipseDesc"><title id="ellipseTitle">Metric images of a unit coordinate circle</title><desc id="ellipseDesc"></desc></svg>
+<p class="subtle">The positive symmetric square root G½ maps the unit coordinate circle into this abstract two-dimensional plane. Each radius equals the corresponding output length. The ellipse retains G and loses the global output sign.</p>
+<p id="scaleNote" class="compact subtle"></p>
+</section>
+</div>
+<footer class="subtle"><p>On a smooth region, a positive-definite G defines a Riemannian metric for these two changes. A singular G gives zero length to at least one nonzero direction. The three outputs can measure at most three independent directions in the full latent space.</p>
+<p>All adjusted maps retain a penalty for deviating from the original paired fit. The tensor adjustment targets G, the signed adjustment targets J, and the combined adjustment weights the two normalized errors equally. Native estimates use the model’s own reader. The controlled changes describe the recorded signal. They do not establish physical causation.</p></footer>
+<p id="live" class="sr" aria-live="polite" aria-atomic="true"></p>
+</div>
+</main>
+<script>
+'use strict';
+const DATA = __ETTH1_DATA__;
+(() => {
+ const $ = id => document.getElementById(id);
+ const NS='http://www.w3.org/2000/svg', blue='#075fa8', orange='#ae4511';
+ const names=['Last OT','Mean OT','Hourly slope'];
+ const validJ=j=>Array.isArray(j)&&j.length===3&&j.every(r=>Array.isArray(r)&&r.length===2&&r.every(Number.isFinite));
+ if(!DATA||!validJ(DATA.reference)||!Array.isArray(DATA.ids)||!DATA.ids.length||!DATA.ids.every(Number.isInteger)||!Array.isArray(DATA.methods)||!DATA.methods.length||!DATA.methods.every(m=>typeof m.name==='string'&&Array.isArray(m.j)&&m.j.length===DATA.ids.length&&m.j.every(validJ))){$('app').hidden=true;$('error').hidden=false;$('error').textContent='The experiment data are incomplete. Supply a reference Jacobian and one Jacobian per method and history row.';return;}
+ const fmt=x=>!Number.isFinite(x)?'undefined':Math.abs(x)<1e-11?'0':Math.abs(x)>=1000||Math.abs(x)<.001?x.toExponential(3):Number(x.toPrecision(4)).toString();
+ const signed=x=>(x>1e-11?'+':'')+fmt(x);
+ const gram=j=>[[j.reduce((s,r)=>s+r[0]*r[0],0),j.reduce((s,r)=>s+r[0]*r[1],0)],[j.reduce((s,r)=>s+r[0]*r[1],0),j.reduce((s,r)=>s+r[1]*r[1],0)]];
+ const mul=(a,d)=>a.map(r=>r[0]*d[0]+r[1]*d[1]);
+ const norm=v=>Math.hypot(...v);
+ const eigen=g=>{const tr=g[0][0]+g[1][1],gap=Math.hypot(g[0][0]-g[1][1],2*g[0][1]);return [Math.max(0,(tr-gap)/2),Math.max(0,(tr+gap)/2)];};
+ const sqrtG=g=>{const det=Math.max(0,g[0][0]*g[1][1]-g[0][1]*g[1][0]),s=Math.sqrt(det),den=Math.sqrt(Math.max(0,g[0][0]+g[1][1]+2*s));return den?[[ (g[0][0]+s)/den,g[0][1]/den],[g[1][0]/den,(g[1][1]+s)/den]]:[[0,0],[0,0]];};
+ const angle=g=>{const den=Math.sqrt(g[0][0]*g[1][1]);return den?Math.acos(Math.max(-1,Math.min(1,g[0][1]/den)))*180/Math.PI:null;};
+ DATA.methods.push({name:'Exact reference',j:DATA.ids.map(()=>DATA.reference)});
+ const allJ=[DATA.reference,...DATA.methods.flatMap(m=>m.j)];
+ const maxLength=Math.max(1e-12,...allJ.map(j=>Math.sqrt(eigen(gram(j))[1])));
+ const maxResponse=Math.max(1e-12,...allJ.flatMap(j=>j.map(r=>Math.hypot(...r))));
+ const scale=110/maxLength;
+ for(let i=0;i<DATA.methods.length;i++){const o=document.createElement('option');o.value=i;o.textContent=DATA.methods[i].name;$('method').append(o);}
+ DATA.ids.forEach((id,i)=>{const o=document.createElement('option');o.value=i;o.textContent='Row '+id;$('window').append(o);});
+ $('context').textContent=DATA.context||'';
+ function el(tag,attrs={},text){const e=document.createElementNS(NS,tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;return e;}
+ function draw(svg,tag,attrs,text){svg.append(el(tag,attrs,text));}
+ function clear(svg){for(const child of [...svg.children])if(!['title','desc'].includes(child.tagName))child.remove();}
+ function line(svg,x1,y1,x2,y2,color,width=2,dash){draw(svg,'line',{x1,y1,x2,y2,stroke:color,'stroke-width':width,...(dash?{'stroke-dasharray':dash}:{})});}
+ function arrow(svg,x,y,dx,dy,color,dash){line(svg,x,y,x+dx,y+dy,color,3,dash);const n=Math.hypot(dx,dy);if(n<1)return;const ux=dx/n,uy=dy/n;draw(svg,'path',{d:`M ${x+dx-9*ux+4*uy} ${y+dy-9*uy-4*ux} L ${x+dx} ${y+dy} L ${x+dx-9*ux-4*uy} ${y+dy-9*uy+4*ux}`,fill:'none',stroke:color,'stroke-width':2});}
+ function table(title,j,g,color){const box=document.createElement('div');const heading=document.createElement('p');heading.style.color=color;heading.style.fontWeight='750';heading.textContent=title;box.append(heading);for(const [caption,rows,labels]of [['Jacobian J',j,names],['Gram matrix G = JᵀJ',g,['u','v']]]){const t=document.createElement('table');t.className='matrix';const c=t.createCaption();c.textContent=caption;const h=t.createTHead().insertRow();['Output or direction','u','v'].forEach(v=>{const th=document.createElement('th');th.scope='col';th.textContent=v;h.append(th);});const b=t.createTBody();rows.forEach((r,i)=>{const tr=b.insertRow();const th=document.createElement('th');th.scope='row';th.textContent=labels[i];tr.append(th);r.forEach(v=>{tr.insertCell().textContent=fmt(v);});});box.append(t);}return box;}
+ function update(){
+  const method=DATA.methods[+$('method').value],index=+$('window').value,degrees=+$('direction').value,theta=degrees*Math.PI/180,d=[Math.cos(theta),Math.sin(theta)],sgn=$('reverse').checked?-1:1;
+  const ref=DATA.reference,est=method.j[index].map(r=>r.map(v=>sgn*v)),gr=gram(ref),ge=gram(est),yr=mul(ref,d),ye=mul(est,d),lr=norm(yr),le=norm(ye),ar=angle(gr),ae=angle(ge);
+  $('degrees').textContent=degrees+'°';$('directionText').textContent=`d = (${fmt(d[0])}, ${fmt(d[1])}) in offset and ramp coordinates. The coordinate direction has unit length.`;
+  $('referenceMatrices').replaceChildren(table('Reference response',ref,gr,blue));$('estimateMatrices').replaceChildren(table(method.name+(sgn<0?' with reversed signs':''),est,ge,orange));
+  $('angles').textContent=`Angle between response columns · reference ${ar===null?'undefined':fmt(ar)+'°'} · estimate ${ae===null?'undefined':fmt(ae)+'°'}`;
+  $('referenceLength').textContent=fmt(lr);$('estimateLength').textContent=fmt(le);
+  $('lengthComparison').textContent=`Absolute length error ${fmt(Math.abs(le-lr))}${lr>1e-12?' · estimated/reference ratio '+fmt(le/lr):' · ratio undefined for zero reference length'}.`;
+  $('responseComparison').textContent=`Signed response discrepancy ‖Jestimate d − Jreference d‖ = ${fmt(norm(ye.map((v,i)=>v-yr[i])))}.`;
+  const er=eigen(gr),ee=eigen(ge);$('rankInfo').textContent=`Eigenvalues of G · reference (${fmt(er[0])}, ${fmt(er[1])}) · estimate (${fmt(ee[0])}, ${fmt(ee[1])}).`;
+  $('scaleNote').textContent=`One fixed scale is shared across every method and window. An axis length of 110 pixels represents output length ${fmt(maxLength)}.`;
+  let svg=$('directionSvg');clear(svg);const cx=240,cy=120,r=83;
+  line(svg,cx-108,cy,cx+108,cy,'#91a2b5',1);line(svg,cx,cy-108,cx,cy+108,'#91a2b5',1);draw(svg,'circle',{cx,cy,r,fill:'none',stroke:'#91a2b5','stroke-width':1.5});arrow(svg,cx,cy,r*d[0],-r*d[1],'#14243a');draw(svg,'text',{x:cx+115,y:cy+5,'font-size':14},'u');draw(svg,'text',{x:cx+8,y:cy-100,'font-size':14},'v');draw(svg,'text',{x:16,y:22,'font-size':13},'Unit coordinate circle');$('directionDesc').textContent=`Input direction ${degrees} degrees with offset ${fmt(d[0])} and ramp ${fmt(d[1])}.`;
+  svg=$('responsesSvg');clear(svg);const zero=274,span=139;line(svg,zero,24,zero,223,'#8094aa',1);draw(svg,'text',{x:zero,y:18,'text-anchor':'middle','font-size':12},'0');
+  names.forEach((name,i)=>{const y=54+i*67;draw(svg,'text',{x:8,y:y-3,'font-size':13,'font-weight':650},name);[[yr[i],blue,-9,null],[ye[i],orange,11,'5 3']].forEach(([value,color,dy,dash])=>{const end=zero+span*value/maxResponse;line(svg,zero,y+dy,end,y+dy,color,4,dash);draw(svg,'circle',{cx:end,cy:y+dy,r:3,fill:color});draw(svg,'text',{x:8,y:y+16+(dy>0?15:0),'font-size':12,fill:color},(dy<0?'Ref ':'Est ')+signed(value));});});
+  $('responsesDesc').textContent=names.map((n,i)=>`${n} reference ${signed(yr[i])}, estimate ${signed(ye[i])}`).join('. ');
+  svg=$('ellipseSvg');clear(svg);const ex=240,ey=150;line(svg,ex-130,ey,ex+130,ey,'#91a2b5',1);line(svg,ex,ey-130,ex,ey+130,'#91a2b5',1);draw(svg,'circle',{cx:ex,cy:ey,r:110,fill:'none',stroke:'#d8e0e9','stroke-dasharray':'2 5'});
+  [[gr,blue,null],[ge,orange,'6 4']].forEach(([g,color,dash])=>{const s=sqrtG(g),points=[];for(let k=0;k<=180;k++){const a=2*Math.PI*k/180,p=mul(s,[Math.cos(a),Math.sin(a)]);points.push(`${ex+scale*p[0]},${ey-scale*p[1]}`);}draw(svg,'polyline',{points:points.join(' '),fill:'none',stroke:color,'stroke-width':2.5,...(dash?{'stroke-dasharray':dash}:{})});const p=mul(s,d);arrow(svg,ex,ey,scale*p[0],-scale*p[1],color,dash);});
+  draw(svg,'text',{x:ex+139,y:ey+4,'font-size':12},'axis 1');draw(svg,'text',{x:ex+7,y:ey-134,'font-size':12},'axis 2');draw(svg,'text',{x:240,y:294,'text-anchor':'middle','font-size':12},'Arrows follow the selected input direction');
+  $('ellipseDesc').textContent=`Reference radius ${fmt(lr)} and estimated radius ${fmt(le)} for the selected direction. Ellipses use the symmetric square root of each Gram matrix on a shared fixed scale.`;
+  $('live').textContent=`${method.name}, history start ${DATA.ids[index]}, direction ${degrees} degrees. Reference length ${fmt(lr)}, estimated length ${fmt(le)}. ${sgn<0?'Estimated output signs reversed.':''}`;
+ }
+ ['method','window','direction','reverse'].forEach(id=>$(id).addEventListener('input',update));
+ document.querySelectorAll('[data-angle]').forEach(b=>b.addEventListener('click',()=>{$('direction').value=b.dataset.angle;update();}));
+ update();
+})();
+</script>
+</body>
+</html>

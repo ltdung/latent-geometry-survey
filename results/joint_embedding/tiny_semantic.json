@@ -1,0 +1,30 @@
+{
+ "32": {
+  "native": {
+   "accuracy": 0.046922222222222226,
+   "distance": 0.9927230575075385
+  },
+  "cyclic": {
+   "accuracy": 0.008755555555555555,
+   "distance": 0.9927230575075383
+  },
+  "constant": {
+   "accuracy": 0.005,
+   "distance": 1.0
+  }
+ },
+ "128": {
+  "native": {
+   "accuracy": 0.06335555555555555,
+   "distance": 0.9925253949932991
+  },
+  "cyclic": {
+   "accuracy": 0.009777777777777778,
+   "distance": 0.9925253949932991
+  },
+  "constant": {
+   "accuracy": 0.005,
+   "distance": 1.0
+  }
+ }
+}

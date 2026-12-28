@@ -1,0 +1,14 @@
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Native reader} & \multicolumn{2}{c}{CKA} & \multicolumn{4}{c}{Recovered fraction, affine}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-10}
+Data (measure) & $d$ & AE & JEPA & AE & JEPA & AE$\to$AE & JEPA$\to$JEPA & AE$\to$JEPA & JEPA$\to$AE\\
+\midrule
+MNIST (acc. \%) & 8 & 74.7 & 55.0 & 0.86 & 0.32 & 0.93 & 0.66 & 1.04 & 0.55\\
+MNIST (acc. \%) & 32 & 85.5 & 69.5 & 0.82 & 0.38 & 0.98 & 0.87 & 1.05 & 0.75\\
+ETTh1 (MSE) & 8 & 0.715 & 1.244 & 0.87 & 0.23 & 0.78 & 0.07 & 1.78 & 0.03\\
+ETTh1 (MSE) & 32 & 0.396 & 1.078 & 0.87 & 0.27 & 0.89 & 0.27 & 1.76 & 0.29\\
+Tiny ImageNet (acc. \%) & 32 & 4.7 & 3.2 & 0.87 & 0.18 & 0.97 & 0.62 & 0.73 & 0.32\\
+Tiny ImageNet (acc. \%) & 128 & 6.3 & 4.1 & 0.94 & 0.20 & 0.96 & 0.68 & 0.76 & 0.40\\
+\bottomrule
+\end{tabular}

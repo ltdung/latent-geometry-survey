@@ -1,0 +1,205 @@
+{
+  "scipy": "1.15.3",
+  "script": "d3c91c43e4d58a7ab7de7fc01282354b3ac24fd08dc4fe410a6f9460a4a62c30",
+  "extraction": "397e5fe6d7f269f33d199ccaf2e2827e7ba92d4e8fa1a8298d9bf4012002a467",
+  "weights": {
+    "affine": [
+      0.0,
+      0.0
+    ],
+    "tensor": [
+      1.0,
+      0.0
+    ],
+    "signed": [
+      0.0,
+      1.0
+    ],
+    "both": [
+      0.5,
+      0.5
+    ]
+  },
+  "by_dim": {
+    "8": {
+      "affine": {
+        "mean": {
+          "tensor_error": 0.9957355446981897,
+          "signed_error": 0.9517380468436397,
+          "finite_error": 0.951340732490945,
+          "semantic_mse": 0.8730041466207539,
+          "cross_mse": 0.6174108953262631,
+          "angle_mae_deg": 50.395773124574575,
+          "source_tensor_gap": 0.049372921246654475,
+          "ridge_loss_increase": 0.0
+        },
+        "lower_than_affine": {
+          "tensor_error": 0,
+          "signed_error": 0,
+          "finite_error": 0,
+          "semantic_mse": 0,
+          "cross_mse": 0,
+          "angle_mae_deg": 0,
+          "source_tensor_gap": 0,
+          "ridge_loss_increase": 0
+        }
+      },
+      "tensor": {
+        "mean": {
+          "tensor_error": 0.9954877373412047,
+          "signed_error": 0.9507115813083524,
+          "finite_error": 0.9503114260165231,
+          "semantic_mse": 0.8492487204938137,
+          "cross_mse": 0.6155323111530688,
+          "angle_mae_deg": 51.06403050491045,
+          "source_tensor_gap": 0.04975209156702676,
+          "ridge_loss_increase": 0.00026293097007098093
+        },
+        "lower_than_affine": {
+          "tensor_error": 30,
+          "signed_error": 30,
+          "finite_error": 30,
+          "semantic_mse": 30,
+          "cross_mse": 24,
+          "angle_mae_deg": 5,
+          "source_tensor_gap": 17,
+          "ridge_loss_increase": 0
+        }
+      },
+      "signed": {
+        "mean": {
+          "tensor_error": 0.9948914506138246,
+          "signed_error": 0.9466590846538121,
+          "finite_error": 0.9462600068364575,
+          "semantic_mse": 0.7934215894710057,
+          "cross_mse": 0.6137575025074548,
+          "angle_mae_deg": 49.90033329457199,
+          "source_tensor_gap": 0.04976050857591456,
+          "ridge_loss_increase": 0.00481182279526929
+        },
+        "lower_than_affine": {
+          "tensor_error": 29,
+          "signed_error": 30,
+          "finite_error": 30,
+          "semantic_mse": 28,
+          "cross_mse": 21,
+          "angle_mae_deg": 15,
+          "source_tensor_gap": 18,
+          "ridge_loss_increase": 0
+        }
+      },
+      "both": {
+        "mean": {
+          "tensor_error": 0.9951779902774055,
+          "signed_error": 0.9485779607379883,
+          "finite_error": 0.948178533412806,
+          "semantic_mse": 0.8192035490684813,
+          "cross_mse": 0.6140663951683888,
+          "angle_mae_deg": 50.4302955548984,
+          "source_tensor_gap": 0.04975629578903353,
+          "ridge_loss_increase": 0.0017924759336998418
+        },
+        "lower_than_affine": {
+          "tensor_error": 29,
+          "signed_error": 30,
+          "finite_error": 30,
+          "semantic_mse": 30,
+          "cross_mse": 23,
+          "angle_mae_deg": 15,
+          "source_tensor_gap": 18,
+          "ridge_loss_increase": 0
+        }
+      }
+    },
+    "32": {
+      "affine": {
+        "mean": {
+          "tensor_error": 0.9812998831694587,
+          "signed_error": 0.8663773438516849,
+          "finite_error": 0.8661156133592318,
+          "semantic_mse": 0.508580460772804,
+          "cross_mse": 0.39293082371906596,
+          "angle_mae_deg": 22.16460779686324,
+          "source_tensor_gap": 0.05748929422770339,
+          "ridge_loss_increase": 0.0
+        },
+        "lower_than_affine": {
+          "tensor_error": 0,
+          "signed_error": 0,
+          "finite_error": 0,
+          "semantic_mse": 0,
+          "cross_mse": 0,
+          "angle_mae_deg": 0,
+          "source_tensor_gap": 0,
+          "ridge_loss_increase": 0
+        }
+      },
+      "tensor": {
+        "mean": {
+          "tensor_error": 0.8662307319338969,
+          "signed_error": 0.7215712841936297,
+          "finite_error": 0.720697415494347,
+          "semantic_mse": 0.6017080270352526,
+          "cross_mse": 0.3987163949991008,
+          "angle_mae_deg": 23.481215849920442,
+          "source_tensor_gap": 0.2118845855755173,
+          "ridge_loss_increase": 0.09837648183960211
+        },
+        "lower_than_affine": {
+          "tensor_error": 30,
+          "signed_error": 30,
+          "finite_error": 30,
+          "semantic_mse": 18,
+          "cross_mse": 11,
+          "angle_mae_deg": 15,
+          "source_tensor_gap": 11,
+          "ridge_loss_increase": 0
+        }
+      },
+      "signed": {
+        "mean": {
+          "tensor_error": 0.887362934459108,
+          "signed_error": 0.7186151146295592,
+          "finite_error": 0.7182483476885554,
+          "semantic_mse": 0.48562863033804327,
+          "cross_mse": 0.3966585922114295,
+          "angle_mae_deg": 17.27914566615981,
+          "source_tensor_gap": 0.1628427915295597,
+          "ridge_loss_increase": 0.08015757194320622
+        },
+        "lower_than_affine": {
+          "tensor_error": 30,
+          "signed_error": 30,
+          "finite_error": 30,
+          "semantic_mse": 22,
+          "cross_mse": 9,
+          "angle_mae_deg": 17,
+          "source_tensor_gap": 11,
+          "ridge_loss_increase": 0
+        }
+      },
+      "both": {
+        "mean": {
+          "tensor_error": 0.8775440147119031,
+          "signed_error": 0.7181538701044151,
+          "finite_error": 0.7175279095363305,
+          "semantic_mse": 0.5341450251279849,
+          "cross_mse": 0.39700556957361716,
+          "angle_mae_deg": 19.36281288819588,
+          "source_tensor_gap": 0.1866734005335443,
+          "ridge_loss_increase": 0.0850268663520058
+        },
+        "lower_than_affine": {
+          "tensor_error": 30,
+          "signed_error": 30,
+          "finite_error": 30,
+          "semantic_mse": 19,
+          "cross_mse": 12,
+          "angle_mae_deg": 16,
+          "source_tensor_gap": 11,
+          "ridge_loss_increase": 0
+        }
+      }
+    }
+  }
+}

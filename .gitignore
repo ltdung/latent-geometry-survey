@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+/data/
+/runs/
+experiments/neural/data/
+experiments/neural/runs/
+experiments/semantic_audit/results_*/
+experiments/metric_tensor/results/
+experiments/reader_subspace/*.npz
+*.pt
+*.npz
+*.pdf

@@ -1,0 +1,44 @@
+\begin{tabular}{@{}llrlrrr@{}}
+\toprule
+Data & Obj. & $d$ & Encoder & Reader & Probe MSE & $r_{\rm eff}$\\
+\midrule
+MNIST & AE & 8 & MLP & 74.47 $\pm$ 1.10 & 0.0215 & 6.5\\
+MNIST & AE & 8 & CNN & 74.14 $\pm$ 1.15 & 0.0210 & 5.8\\
+MNIST & AE & 8 & Transf. & 75.60 $\pm$ 2.28 & 0.0206 & 6.5\\
+MNIST & JEPA & 8 & MLP & 60.77 $\pm$ 1.84 & 0.0328 & 8.0\\
+MNIST & JEPA & 8 & CNN & 64.75 $\pm$ 2.54 & 0.0312 & 8.0\\
+MNIST & JEPA & 8 & Transf. & 39.36 $\pm$ 1.63 & 0.0505 & 7.9\\
+MNIST & AE & 32 & MLP & 85.68 $\pm$ 0.53 & 0.0115 & 12.3\\
+MNIST & AE & 32 & CNN & 85.93 $\pm$ 0.37 & 0.0094 & 15.3\\
+MNIST & AE & 32 & Transf. & 85.03 $\pm$ 0.32 & 0.0097 & 18.2\\
+MNIST & JEPA & 32 & MLP & 74.10 $\pm$ 0.64 & 0.0269 & 22.3\\
+MNIST & JEPA & 32 & CNN & 81.21 $\pm$ 1.02 & 0.0245 & 26.0\\
+MNIST & JEPA & 32 & Transf. & 53.21 $\pm$ 1.11 & 0.0422 & 28.8\\
+\midrule
+ETTh1 & AE & 8 & MLP & 0.462 $\pm$ 0.283 & 0.4673 & 3.8\\
+ETTh1 & AE & 8 & CNN & 0.944 $\pm$ 0.500 & 0.5369 & 3.8\\
+ETTh1 & AE & 8 & Transf. & 0.738 $\pm$ 0.284 & 0.4628 & 4.2\\
+ETTh1 & JEPA & 8 & MLP & 1.192 $\pm$ 0.202 & 0.8020 & 5.8\\
+ETTh1 & JEPA & 8 & CNN & 1.558 $\pm$ 0.251 & 1.0408 & 6.5\\
+ETTh1 & JEPA & 8 & Transf. & 0.983 $\pm$ 0.142 & 0.7934 & 4.6\\
+ETTh1 & AE & 32 & MLP & 0.266 $\pm$ 0.161 & 0.2304 & 8.3\\
+ETTh1 & AE & 32 & CNN & 0.583 $\pm$ 0.277 & 0.2763 & 5.4\\
+ETTh1 & AE & 32 & Transf. & 0.340 $\pm$ 0.060 & 0.3984 & 5.6\\
+ETTh1 & JEPA & 32 & MLP & 0.931 $\pm$ 0.119 & 0.5158 & 12.2\\
+ETTh1 & JEPA & 32 & CNN & 1.756 $\pm$ 0.680 & 1.1718 & 11.4\\
+ETTh1 & JEPA & 32 & Transf. & 0.548 $\pm$ 0.160 & 0.7388 & 6.1\\
+\midrule
+Tiny ImageNet & AE & 32 & MLP & 4.68 $\pm$ 0.13 & 0.0233 & 26.5\\
+Tiny ImageNet & AE & 32 & CNN & 4.43 $\pm$ 0.12 & 0.0226 & 25.7\\
+Tiny ImageNet & AE & 32 & Transf. & 4.97 $\pm$ 0.26 & 0.0226 & 29.1\\
+Tiny ImageNet & JEPA & 32 & MLP & 3.41 $\pm$ 0.11 & 0.0504 & 31.8\\
+Tiny ImageNet & JEPA & 32 & CNN & 2.95 $\pm$ 0.02 & 0.0474 & 31.6\\
+Tiny ImageNet & JEPA & 32 & Transf. & 3.35 $\pm$ 0.27 & 0.0558 & 23.9\\
+Tiny ImageNet & AE & 128 & MLP & 6.29 $\pm$ 0.07 & 0.0151 & 58.4\\
+Tiny ImageNet & AE & 128 & CNN & 6.15 $\pm$ 0.08 & 0.0143 & 55.0\\
+Tiny ImageNet & AE & 128 & Transf. & 6.56 $\pm$ 0.13 & 0.0147 & 88.0\\
+Tiny ImageNet & JEPA & 128 & MLP & 3.77 $\pm$ 0.07 & 0.0515 & 53.4\\
+Tiny ImageNet & JEPA & 128 & CNN & 3.83 $\pm$ 0.12 & 0.0470 & 71.9\\
+Tiny ImageNet & JEPA & 128 & Transf. & 4.76 $\pm$ 0.13 & 0.0499 & 21.2\\
+\bottomrule
+\end{tabular}
