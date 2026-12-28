@@ -86,7 +86,7 @@
 | 2022 | Regularized Autoencoders for Isometric Representation Learning | Yonghyeon Lee et al. | Proc. Int. Conf. Learn. Represent. | [search](https://scholar.google.com/scholar?q=Regularized+Autoencoders+for+Isometric+Representation+Learning) |
 | 2021 | Neighborhood Reconstructing Autoencoders | Yonghyeon Lee et al. | Adv. Neural Inf. Process. Syst. | [search](https://scholar.google.com/scholar?q=Neighborhood+Reconstructing+Autoencoders) |
 | 2020 | Rate-Distortion Optimization Guided Autoencoder for Isometric Embedding in Euclidean Latent Space | Keizo Kato et al. | Proc. Int. Conf. Mach. Learn. | [search](https://scholar.google.com/scholar?q=Rate-Distortion+Optimization+Guided+Autoencoder+for+Isometric+Embedding+in+Euclidean+Latent+Space) |
-| 2020 | Isometric Autoencoders | Amos Gropp et al. | Proc. Int. Conf. Mach. Learn. | [search](https://scholar.google.com/scholar?q=Isometric+Autoencoders) |
+| 2020 | Isometric Autoencoders | Amos Gropp et al. | preprint | [arXiv](https://arxiv.org/abs/2006.09289) |
 | 2018 | Wasserstein Auto-Encoders | Ilya Tolstikhin et al. | Proc. Int. Conf. Learn. Represent. | [search](https://scholar.google.com/scholar?q=Wasserstein+Auto-Encoders) |
 | 2018 | UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction | Leland McInnes et al. | preprint | [arXiv](https://arxiv.org/abs/1802.03426) |
 | 2015 | Adversarial Autoencoders | Alireza Makhzani et al. | preprint | [arXiv](https://arxiv.org/abs/1511.05644) |
@@ -104,7 +104,7 @@
 
 | Year | Title | Authors | Venue | |
 |---|---|---|---|---|
-| 2027 | LocaLeJEPA: Maximum entropy representations under geometric priors<br><sub>A global Gaussian target ignores non-Euclidean priors.</sub> | Kartik Tandon et al. | Proc. Int. Conf. Learn. Represent. | [search](https://scholar.google.com/scholar?q=LocaLeJEPA%3A+Maximum+entropy+representations+under+geometric+priors) |
+| 2026 | LocaLeJEPA: Maximum entropy representations under geometric priors<br><sub>A global Gaussian target ignores non-Euclidean priors.</sub> | Kartik Tandon et al. | preprint | [arXiv](https://arxiv.org/abs/2610.28458) |
 | 2026 | The content–geometry tradeoff in world models: When JEPA learns latent maps<br><sub>Trade-off between latent geometry and content in world models.</sub> | Mengye Ren et al. | preprint | [arXiv](https://arxiv.org/abs/2611.35007) |
 | 2026 | LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels | Lucas Maes et al. | preprint | [arXiv](https://arxiv.org/abs/2603.19312) |
 | 2026 | Self-supervised collapse prevention with score-based entropy maximization | Adarsh Kappiyath et al. | preprint | [arXiv](https://arxiv.org/abs/2611.11379) |
@@ -198,7 +198,7 @@
 | 2025 | Proof of a perfect Platonic representation hypothesis<br><sub>Proves shared representations up to rotation for deep linear networks under a gradient-noise model.</sub> | Liu Ziyin et al. | preprint | [arXiv](https://arxiv.org/abs/2507.01098) |
 | 2025 | Connecting Neural Models Latent Geometries with Relative Geodesic Representations<br><sub>Geodesic relative representations improve stitching and retrieval.</sub> | Hanlin Yu et al. | Adv. Neural Inf. Process. Syst. | [search](https://scholar.google.com/scholar?q=Connecting+Neural+Models+Latent+Geometries+with+Relative+Geodesic+Representations) |
 | 2024 | On the Direct Alignment of Latent Spaces | Zorah Lähner et al. | Proc. UniReps Workshop, PMLR | [search](https://scholar.google.com/scholar?q=On+the+Direct+Alignment+of+Latent+Spaces) |
-| 2024 | The Platonic Representation Hypothesis<br><sub>The empirical hypothesis that capable models converge.</sub> | Minyoung Huh et al. | Proc. Int. Conf. Mach. Learn. | [search](https://scholar.google.com/scholar?q=The+Platonic+Representation+Hypothesis) |
+| 2024 | Position: The Platonic Representation Hypothesis<br><sub>The empirical hypothesis that capable models converge.</sub> | Minyoung Huh et al. | Proc. Int. Conf. Mach. Learn. | [search](https://scholar.google.com/scholar?q=Position%3A+The+Platonic+Representation+Hypothesis) |
 | 2024 | Latent functional maps: A spectral framework for representation alignment<br><sub>Aligns function spaces with few or no anchors.</sub> | Marco Fumero et al. | Adv. Neural Inf. Process. Syst. | [search](https://scholar.google.com/scholar?q=Latent+functional+maps%3A+A+spectral+framework+for+representation+alignment) |
 | 2023 | ASIF: Coupled Data Turns Unimodal Models to Multimodal Without Training | Antonio Norelli et al. | Adv. Neural Inf. Process. Syst. | [search](https://scholar.google.com/scholar?q=ASIF%3A+Coupled+Data+Turns+Unimodal+Models+to+Multimodal+Without+Training) |
 | 2023 | Relative representations enable zero-shot latent space communication | Luca Moschella et al. | Proc. Int. Conf. Learn. Represent. | [search](https://scholar.google.com/scholar?q=Relative+representations+enable+zero-shot+latent+space+communication) |

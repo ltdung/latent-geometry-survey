@@ -5,6 +5,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+plt.rcParams["pdf.fonttype"] = 42  # IEEE rejects Type 3 fonts
 import numpy as np
 
 from common import ARCHS, RUNS
