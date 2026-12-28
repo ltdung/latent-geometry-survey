@@ -44,7 +44,7 @@ Each finding is conditional. Several supporting works are preprints without peer
 
 ### From the controlled study
 
-MLP, convolutional and Transformer encoders on MNIST, ETTh1 and Tiny ImageNet, trained as autoencoders or joint-embedding models.
+MLP, convolutional and Transformer encoders on MNIST, ETTh1 and Tiny ImageNet, trained as autoencoders or joint-embedding models. All experiments ran on a consumer laptop with an 8 GB GPU (NVIDIA GeForce RTX 4070 Laptop). Networks, data splits and training settings are listed under [experimental setup](experiments/README.md#experimental-setup).
 
 - At code width 32, affine translation between autoencoders raised fixed-reader digit accuracy from 9.97% under raw code exchange to 83.83% (native 85.56%).
 - On Tiny ImageNet, affine translation lowered cross-decoding error in units of the destination's native error from 3.69–8.88 to 1.07–1.15 at width 32. The fixed readers there are weak (mean native accuracy 4.69% and 6.34% at widths 32 and 128, over 200 classes).
