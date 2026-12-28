@@ -7,11 +7,19 @@ Code, results and a reading list for the survey
 
 ## Motivation
 
+![Data near a manifold are mapped by an encoder to latent coordinates, and a decoder maps the coordinates back to a learned manifold](docs/figures/manifold_chart.png)
+
+*An autoencoder learns a manifold and a coordinate chart at the same time. Good reconstruction alone does not fix which coordinates, or which distances, the latent space should have. (Schematic illustration.)*
+
 Learned representations are reused far from the loss that produced them: a code trained to reconstruct an image is read by a classifier, a predictive embedding is used to plan actions, and the codes of one network are fed to the layers of another. Each use assumes something about the *geometry* of the latent space: that nearby codes mean similar things, that a direction has a consistent effect, or that two models arrange the same data in compatible ways.
 
 The work that bears on this is large and fragmented. Differential geometry of generative models, geometric regularization, identifiability theory, self-supervised learning and representation similarity each use the word *geometry* for a different object, and a result in one area is easily over-read in another. A small reconstruction loss does not fix a metric, a matched metric does not fix which point means what, and a high similarity score does not supply a translator.
 
 The survey organizes the literature around four questions that are logically distinct:
+
+![The four questions, the families of methods that address each, and the controlled study examined against all four](docs/figures/organization.png)
+
+*Organization of the survey. A yes to one question does not imply a yes to the next.*
 
 | | Question | |
 |---|---|---|
@@ -68,6 +76,7 @@ Latent geometry is not a property that a network simply has. It is defined by a 
 | [`papers/`](papers/README.md) | Reading list by topic, its BibTeX source, and scripts to add new work |
 | [`experiments/`](experiments/README.md) | Code for training, alignment, audits and figures |
 | [`results/`](results/) | Saved measurements and the tables used in the paper |
+| `docs/` | The overview figures above and their sources |
 | `literature/compression/` | A check on information counts of the saved codes |
 
 Datasets, trained weights and latent codes are not included; the scripts download or regenerate them.

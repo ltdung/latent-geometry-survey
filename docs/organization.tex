@@ -1,0 +1,27 @@
+% Organization of the survey; build with: pdflatex organization.tex
+\documentclass[border=6pt]{standalone}
+\usepackage{amsmath,amssymb,xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\setlength{\textwidth}{181mm}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize,
+  q/.style={draw,rounded corners=2pt,fill=blue!6,text width=0.205\textwidth,
+            minimum height=15mm,align=center},
+  m/.style={draw,rounded corners=2pt,text width=0.205\textwidth,
+            minimum height=16mm,align=center},
+  a/.style={-{Stealth[length=2mm]},thick}]
+\node[q] (q1) {\textbf{Q1 Information}\\What can be recovered?\\$x\approx f(g(x))$, \ $p(y\mid z)$};
+\node[q,right=5mm of q1] (q2) {\textbf{Q2 Geometry}\\Which ruler?\\$G=J_f^\top H J_f$};
+\node[q,right=5mm of q2] (q3) {\textbf{Q3 Symmetry}\\What is left free?\\$(g,f)\sim(h\circ g,\,f\circ h^{-1})$};
+\node[q,right=5mm of q3] (q4) {\textbf{Q4 Correspondence}\\What matches what?\\$T:\mathcal Z_A\to\mathcal Z_B$};
+\node[m,below=5mm of q1] (m1) {Autoencoders, VAEs, information bottleneck, JEPA};
+\node[m,below=5mm of q2] (m2) {Pullback and Fisher metrics, isometry, curvature, topology};
+\node[m,below=5mm of q3] (m3) {Identifiability, equivariance, permutation symmetry, neuromanifolds};
+\node[m,below=5mm of q4] (m4) {Similarity indices, Procrustes, stitching, optimal transport, anchors};
+\foreach \i in {1,2,3,4} \draw (q\i) -- (m\i);
+\draw[a] (q1) -- (q2); \draw[a] (q2) -- (q3); \draw[a] (q3) -- (q4);
+\node[draw,dashed,rounded corners=2pt,below=5mm of $(m2.south)!0.5!(m3.south)$,
+      text width=0.9\textwidth,align=center] (e)
+  {Controlled study: one set of frozen models examined against all four questions};
+\end{tikzpicture}
+\end{document}
